@@ -1,7 +1,7 @@
-import { useState, useEffect } from '../../vendor/preact-htm.module.js?v=e23e5b5c61';
-import { html, Field, Select, TextArea, Pill, usePrint, downloadText, logoSrc } from '../ui.js?v=e23e5b5c61';
-import { reviewFields, parseGps, csvEscape } from '../model.js?v=e23e5b5c61';
-import { useAppData } from '../data.js?v=e23e5b5c61';
+import { useState, useEffect } from '../../vendor/preact-htm.module.js?v=3495dbb297';
+import { html, Field, Select, TextArea, Pill, usePrint, downloadText, logoSrc } from '../ui.js?v=3495dbb297';
+import { reviewFields, parseGps, siteCheck, csvEscape } from '../model.js?v=3495dbb297';
+import { useAppData } from '../data.js?v=3495dbb297';
 
 const STATUS_KIND = { PENDING_REVIEW: 'warn', VERIFIED: 'ok', FLAGGED: 'bad' };
 const fmtDur = (m) => `${Math.floor((m || 0) / 60)} h ${String((m || 0) % 60).padStart(2, '0')}`;
@@ -101,6 +101,7 @@ function ReportDetail({ ctx, r, print, onDeleted }) {
   const [zoom, setZoom] = useState(null);
   const urls = useSignedMedia(cloud, r);
   const gps = parseGps(r.gpsCheckInSummary);
+  const site = siteCheck(data.buildings.find((b) => b.id === r.buildingId), r.gpsCheckInSummary);
   const issueLabel = (id) => appData.quickIssues.find((q) => q.id === id)?.labels?.[ctx.lang] || appData.quickIssues.find((q) => q.id === id)?.de || id;
 
   const review = async (status) => {
@@ -123,7 +124,8 @@ function ReportDetail({ ctx, r, print, onDeleted }) {
     <p class="muted">${t('rep.protocol')} ${r.protocolNumber} · ${r.cleanerName} (${r.workerCode}) ·
       ${r.checkInFormatted} – ${r.checkOutFormatted.split(' ').pop()} · ${fmtDur(r.durationMinutes)} ·
       ${r.checkInMethod === 'QR_VERIFIED' ? t('rep.viaQr') : t('rep.manual')}
-      ${gps && html` · <a href=${`https://www.openstreetmap.org/?mlat=${gps.lat}&mlon=${gps.lon}#map=18/${gps.lat}/${gps.lon}`} target="_blank" rel="noopener noreferrer">${t('rep.gps')}</a>`}</p>
+      ${gps && html` · <a href=${`https://www.openstreetmap.org/?mlat=${gps.lat}&mlon=${gps.lon}#map=18/${gps.lat}/${gps.lon}`} target="_blank" rel="noopener noreferrer">${t('rep.gps')}</a>`}
+      ${site && html` (${t(`rep.site${site.verdict}`)}${site.verdict === 'AT_BUILDING' ? '' : `, ~${site.meters < 1000 ? `${site.meters} m` : `${(site.meters / 1000).toFixed(1)} km`}`})`}</p>
     ${(r.photos || []).length > 0 && html`<div class="photos">${r.photos.map((p) => html`<figure>
       ${urls[p.remotePath] ? html`<img src=${urls[p.remotePath]} alt=${p.captionDe} loading="lazy" onClick=${() => setZoom(urls[p.remotePath])} />` : html`<div class="ph-missing">${p.remotePath ? '…' : t('rep.photoLocal')}</div>`}
       <figcaption>${p.captionDe}</figcaption></figure>`)}</div>`}

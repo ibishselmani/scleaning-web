@@ -133,6 +133,8 @@ export function newBuilding({ name = '', address = '', clientName = '' } = {}, b
     shiftWindows: [],
     replacementWorkerCode: '',
     replacementUntilDate: '',
+    dayWorkerCodes: {},
+    checkInPlace: '',
   };
 }
 
@@ -204,9 +206,16 @@ export function activeReplacement(b, date) {
   const u = parseIsoDate(until);
   return u && date <= u ? code : null;
 }
+/** Everyone who is planned on at least one weekday (as in the app's week plan). */
+export function plannedWorkerCodes(b) {
+  const days = b.scheduleFrequency === 'MONTHLY' ? [] : Object.entries(b.dayWorkerCodes || {}).filter(([d]) => (b.scheduledDays || []).includes(Number(d))).flatMap(([, codes]) => codes);
+  return [...new Set([...(b.assignedWorkerCodes || []), ...days])];
+}
 export function effectiveWorkerCodes(b, date) {
   const cover = activeReplacement(b, date);
-  return cover ? [cover] : b.assignedWorkerCodes || [];
+  if (cover) return [cover];
+  const day = b.scheduleFrequency === 'MONTHLY' ? null : (b.dayWorkerCodes || {})[isoDay(date)];
+  return day || b.assignedWorkerCodes || [];
 }
 
 // ---------- Reports ----------
@@ -227,6 +236,19 @@ export function reviewFields(status, note, reviewer, now = Date.now()) {
 export function parseGps(summary) {
   const m = /(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/.exec(String(summary ?? '').trim());
   return m ? { lat: +m[1], lon: +m[2] } : null;
+}
+
+/** SiteCheck.of: compares the check-in location with the place of the building; null when one of them is missing. */
+export function siteCheck(building, summary) {
+  const a = parseGps(building?.checkInPlace);
+  const b = parseGps(summary);
+  if (!a || !b) return null;
+  const rad = (x) => (x * Math.PI) / 180;
+  const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lon - a.lon) / 2) ** 2;
+  const meters = Math.round(2 * 6371000 * Math.asin(Math.sqrt(Math.min(h, 1))));
+  const accuracy = Number(/±\s*(\d+)\s*m/.exec(summary)?.[1] || 0);
+  const verdict = accuracy > 1000 ? 'UNCLEAR' : meters <= 200 ? 'AT_BUILDING' : meters - accuracy <= 200 ? 'UNCLEAR' : 'AWAY';
+  return { meters, verdict };
 }
 
 // ---------- Issues (createOrUpdateIssueTicket) ----------

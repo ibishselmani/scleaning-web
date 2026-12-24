@@ -1,6 +1,6 @@
-import { useState } from '../../vendor/preact-htm.module.js?v=e23e5b5c61';
-import { html, Field, Input, Select, Toggle, Modal, QrCode, Pill } from '../ui.js?v=e23e5b5c61';
-import { newWorker, suggestWorkerCode, hashWorkerPin, newInviteToken, encodeSetupInvite, WORKER_LANGS } from '../model.js?v=e23e5b5c61';
+import { useState } from '../../vendor/preact-htm.module.js?v=3495dbb297';
+import { html, Field, Input, Select, Toggle, Modal, QrCode, Pill } from '../ui.js?v=3495dbb297';
+import { newWorker, suggestWorkerCode, hashWorkerPin, newInviteToken, encodeSetupInvite, WORKER_LANGS } from '../model.js?v=3495dbb297';
 
 const LANG_NAMES = { de: 'Deutsch', en: 'English', pl: 'Polski', ro: 'Română', sq: 'Shqip', tr: 'Türkçe', uk: 'Українська', es: 'Español', ru: 'Русский', ar: 'العربية' };
 

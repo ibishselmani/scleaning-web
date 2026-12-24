@@ -1,6 +1,6 @@
-import { useState } from '../../vendor/preact-htm.module.js?v=e23e5b5c61';
-import { html, Field, Input, TextArea, Select, Modal, Pill } from '../ui.js?v=e23e5b5c61';
-import { newIssue, applyIssueUpdate } from '../model.js?v=e23e5b5c61';
+import { useState } from '../../vendor/preact-htm.module.js?v=3495dbb297';
+import { html, Field, Input, TextArea, Select, Modal, Pill } from '../ui.js?v=3495dbb297';
+import { newIssue, applyIssueUpdate } from '../model.js?v=3495dbb297';
 
 const KIND = { OPEN: 'warn', IN_PROGRESS: 'info', RESOLVED: 'ok' };
 

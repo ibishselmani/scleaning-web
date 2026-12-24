@@ -64,18 +64,28 @@ export function pickCloudBook(row, storageBook) {
   return { book: newer, safeToWrite: older.invoices.every((i) => have.has(i.number)) };
 }
 
+/** Extra invoices (extra work, hours, several buildings) carry their own ID instead of a building. */
+export const isExtra = (inv) => String(inv?.buildingId || '').startsWith('extra-');
+
+/** Buildings whose monthly price is on an active collective invoice of `month`. */
+function collectivelyBilled(book, month) {
+  const active = (book?.invoices || []).filter((i) => isExtra(i) && i.month === month && !i.cancellation);
+  return new Set(active.flatMap((i) => (i.lines || []).map((l) => l.buildingId).filter(Boolean)));
+}
+
 /** One row per building that has a price or an invoice in `month`. */
 export function monthRows(book, buildings, month) {
   const byId = new Map(buildings.map((b) => [b.id, b]));
   const ids = new Set();
   for (const [id, bb] of Object.entries(book?.buildings || {})) if ((bb?.monthlyNetCents || 0) > 0) ids.add(id);
   for (const inv of book?.invoices || []) if (inv.month === month) ids.add(inv.buildingId);
-  return [...ids].map((id) => {
+  const collective = collectivelyBilled(book, month);
+  return [...ids].filter((id) => !collective.has(id) || latestInvoice(book, id, month)).map((id) => {
     const b = byId.get(id);
     const invoice = latestInvoice(book, id, month);
     const history = (book.invoices || []).filter((i) => i.buildingId === id && i.month === month).sort((x, y) => seq(x.number) - seq(y.number));
     return {
-      buildingId: id, name: b?.name || id, clientName: b?.clientName || '', exists: !!b,
+      buildingId: id, name: b?.name || (isExtra(invoice) ? invoice.lineDescription : id), clientName: b?.clientName || invoice?.customerName || '', exists: !!b || isExtra(invoice),
       priceCents: book.buildings?.[id]?.monthlyNetCents || 0, invoice, stage: invoiceStage(invoice), history,
     };
   }).sort((a, b) => a.name.localeCompare(b.name, 'de'));

@@ -1,10 +1,10 @@
-import { useState, useEffect, useRef } from '../../vendor/preact-htm.module.js?v=e23e5b5c61';
-import { html, Field, Input, TextArea, Select, Toggle, Modal, QrCode, usePrint, logoSrc } from '../ui.js?v=e23e5b5c61';
+import { useState, useEffect, useRef } from '../../vendor/preact-htm.module.js?v=3495dbb297';
+import { html, Field, Input, TextArea, Select, Toggle, Modal, QrCode, usePrint, logoSrc } from '../ui.js?v=3495dbb297';
 import {
-  newBuilding, applyBuildingEdit, nextUniqueQrCode, findQrConflict, isRetired, instantiateTasks, normalizeQr, visitsPerDay,
-} from '../model.js?v=e23e5b5c61';
-import { TaskEditor } from './tasks.js?v=e23e5b5c61';
-import { useAppData } from '../data.js?v=e23e5b5c61';
+  newBuilding, applyBuildingEdit, nextUniqueQrCode, findQrConflict, isRetired, instantiateTasks, normalizeQr, visitsPerDay, plannedWorkerCodes,
+} from '../model.js?v=3495dbb297';
+import { TaskEditor } from './tasks.js?v=3495dbb297';
+import { useAppData } from '../data.js?v=3495dbb297';
 
 const DAYS = [1, 2, 3, 4, 5, 6, 7];
 const TIME = /^([01]?\d|2[0-3]):[0-5]\d$/;
@@ -32,7 +32,7 @@ export function Buildings({ ctx }) {
             <td><b>${b.name}</b><br /><small class="muted">${b.address}</small></td>
             <td>${b.clientName}</td>
             <td>${scheduleLabel(b, t)}</td>
-            <td>${(b.assignedWorkerCodes || []).length ? b.assignedWorkerCodes.map(workerName).join(', ') : html`<span class="muted">${t('b.allWorkers')}</span>`}</td>
+            <td>${plannedWorkerCodes(b).length ? plannedWorkerCodes(b).map(workerName).join(', ') : html`<span class="muted">${t('b.allWorkers')}</span>`}</td>
           </tr>`)}</tbody></table>`}
       </section>
       ${selected ? html`<${BuildingEditor} key=${selected.id} ctx=${ctx} building=${selected} print=${print}
@@ -176,6 +176,8 @@ function BuildingEditor({ ctx, building, print, onDeleted }) {
       <div class="field">
         <${Toggle} checked=${d.requireBeforeAfterPhotos} onChange=${(v) => set({ requireBeforeAfterPhotos: v })} label=${t('b.beforeAfter')} />
         <${Toggle} checked=${d.requireGpsCheckIn} onChange=${(v) => set({ requireGpsCheckIn: v })} label=${t('b.gps')} />
+        ${d.requireGpsCheckIn && html`<${Field} label=${t('b.place')}><${Input} value=${d.checkInPlace || ''} onInput=${(v) => set({ checkInPlace: v })} placeholder="48.1372, 11.5755" /><//>
+          <p class="hint">${t('b.placeHint')}</p>`}
       </div>
     </div>
 

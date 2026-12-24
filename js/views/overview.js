@@ -1,5 +1,5 @@
-import { html, Pill } from '../ui.js?v=e23e5b5c61';
-import { todayStatus, toUtcDate } from '../model.js?v=e23e5b5c61';
+import { html, Pill } from '../ui.js?v=3495dbb297';
+import { todayStatus, toUtcDate } from '../model.js?v=3495dbb297';
 
 export function Overview({ ctx }) {
   const { data, t, setView, lang } = ctx;

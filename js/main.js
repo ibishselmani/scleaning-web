@@ -1,15 +1,15 @@
-import { render, useState, useEffect, useCallback, useMemo } from '../vendor/preact-htm.module.js?v=e23e5b5c61';
-import { html, Field, Input, Toggle, Select } from './ui.js?v=e23e5b5c61';
-import { Cloud, loadProjectConfig, saveProjectConfig, takeAuthRedirect, requestPasswordReset, setNewPassword } from './api.js?v=e23e5b5c61';
-import { makeT, LANGS, savedLang, saveLang } from './i18n.js?v=e23e5b5c61';
-import { Overview } from './views/overview.js?v=e23e5b5c61';
-import { Buildings } from './views/buildings.js?v=e23e5b5c61';
-import { Workers } from './views/workers.js?v=e23e5b5c61';
-import { Reports } from './views/reports.js?v=e23e5b5c61';
-import { Issues } from './views/issues.js?v=e23e5b5c61';
-import { Invoices } from './views/invoices.js?v=e23e5b5c61';
-import { Company } from './views/company.js?v=e23e5b5c61';
-import { Templates } from './views/templates.js?v=e23e5b5c61';
+import { render, useState, useEffect, useCallback, useMemo } from '../vendor/preact-htm.module.js?v=3495dbb297';
+import { html, Field, Input, Toggle, Select } from './ui.js?v=3495dbb297';
+import { Cloud, loadProjectConfig, saveProjectConfig, takeAuthRedirect, requestPasswordReset, setNewPassword } from './api.js?v=3495dbb297';
+import { makeT, LANGS, savedLang, saveLang } from './i18n.js?v=3495dbb297';
+import { Overview } from './views/overview.js?v=3495dbb297';
+import { Buildings } from './views/buildings.js?v=3495dbb297';
+import { Workers } from './views/workers.js?v=3495dbb297';
+import { Reports } from './views/reports.js?v=3495dbb297';
+import { Issues } from './views/issues.js?v=3495dbb297';
+import { Invoices } from './views/invoices.js?v=3495dbb297';
+import { Company } from './views/company.js?v=3495dbb297';
+import { Templates } from './views/templates.js?v=3495dbb297';
 
 const VIEWS = ['overview', 'buildings', 'workers', 'reports', 'invoices', 'issues', 'templates', 'company'];
 const REFRESH_MS = 60000;
