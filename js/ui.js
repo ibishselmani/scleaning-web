@@ -1,5 +1,5 @@
 // Small shared UI pieces. htm escapes every interpolated value, so user text can never inject HTML.
-import { html, useState, useEffect, useRef } from '../vendor/preact-htm.module.js?v=3495dbb297';
+import { html, useState, useEffect, useRef } from '../vendor/preact-htm.module.js?v=ca3ae9f75f';
 
 export { html };
 

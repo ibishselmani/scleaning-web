@@ -1,8 +1,8 @@
 // Checklist editor shared by buildings and templates.
-import { useState } from '../../vendor/preact-htm.module.js?v=3495dbb297';
-import { html, Input, Select } from '../ui.js?v=3495dbb297';
-import { taskText, newTask } from '../model.js?v=3495dbb297';
-import { useAppData } from '../data.js?v=3495dbb297';
+import { useState } from '../../vendor/preact-htm.module.js?v=ca3ae9f75f';
+import { html, Input, Select } from '../ui.js?v=ca3ae9f75f';
+import { taskText, newTask } from '../model.js?v=ca3ae9f75f';
+import { useAppData } from '../data.js?v=ca3ae9f75f';
 
 export function TaskEditor({ tasks, onChange, t, lang }) {
   const appData = useAppData();

@@ -1,10 +1,11 @@
-import { useState, useEffect, useRef } from '../../vendor/preact-htm.module.js?v=3495dbb297';
-import { html, Field, Input, TextArea, Select, Toggle, Modal, QrCode, usePrint, logoSrc } from '../ui.js?v=3495dbb297';
+import { useState, useEffect, useRef } from '../../vendor/preact-htm.module.js?v=ca3ae9f75f';
+import { html, Field, Input, TextArea, Select, Toggle, Modal, QrCode, usePrint, logoSrc } from '../ui.js?v=ca3ae9f75f';
 import {
   newBuilding, applyBuildingEdit, nextUniqueQrCode, findQrConflict, isRetired, instantiateTasks, normalizeQr, visitsPerDay, plannedWorkerCodes,
-} from '../model.js?v=3495dbb297';
-import { TaskEditor } from './tasks.js?v=3495dbb297';
-import { useAppData } from '../data.js?v=3495dbb297';
+} from '../model.js?v=ca3ae9f75f';
+import { TaskEditor } from './tasks.js?v=ca3ae9f75f';
+import { hasWeekdays, workerNames } from '../plan.js?v=ca3ae9f75f';
+import { useAppData } from '../data.js?v=ca3ae9f75f';
 
 const DAYS = [1, 2, 3, 4, 5, 6, 7];
 const TIME = /^([01]?\d|2[0-3]):[0-5]\d$/;
@@ -112,6 +113,8 @@ function BuildingEditor({ ctx, building, print, onDeleted }) {
   }, [dirty]);
 
   const visits = visitsPerDay(d);
+  const dayPlan = hasWeekdays(d) && DAYS.filter((day) => d.scheduledDays.includes(day) && d.dayWorkerCodes?.[day])
+    .map((day) => `${t(`day.${day}`)} ${workerNames(d.dayWorkerCodes[day], data.workers).join(', ') || t('wp.open')}`).join(' · ');
   const windows = Array.from({ length: visits }, (_, i) => d.shiftWindows?.[i] || { startTime: '', endTime: '' });
   const setWindow = (i, patch) => set({ shiftWindows: windows.map((w, j) => (j === i ? { ...w, ...patch } : w)) });
   const toggleDay = (day) => set({ scheduledDays: d.scheduledDays.includes(day) ? d.scheduledDays.filter((x) => x !== day) : [...d.scheduledDays, day].sort() });
@@ -183,6 +186,7 @@ function BuildingEditor({ ctx, building, print, onDeleted }) {
 
     <h3>${t('b.workers')}</h3>
     <p class="hint">${t('b.workersHint')}</p>
+    ${dayPlan && html`<p class="hint">${t('b.dayPlan', dayPlan)}</p>`}
     <div class="chips">${data.workers.filter((w) => w.active || d.assignedWorkerCodes.includes(w.workerCode)).map((w) => html`
       <button class=${`chip${d.assignedWorkerCodes.includes(w.workerCode) ? ' on' : ''}`} onClick=${() => toggleWorker(w.workerCode)}>${w.name} (${w.workerCode})</button>`)}</div>
     <div class="form two">

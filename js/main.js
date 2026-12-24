@@ -1,17 +1,28 @@
-import { render, useState, useEffect, useCallback, useMemo } from '../vendor/preact-htm.module.js?v=3495dbb297';
-import { html, Field, Input, Toggle, Select } from './ui.js?v=3495dbb297';
-import { Cloud, loadProjectConfig, saveProjectConfig, takeAuthRedirect, requestPasswordReset, setNewPassword } from './api.js?v=3495dbb297';
-import { makeT, LANGS, savedLang, saveLang } from './i18n.js?v=3495dbb297';
-import { Overview } from './views/overview.js?v=3495dbb297';
-import { Buildings } from './views/buildings.js?v=3495dbb297';
-import { Workers } from './views/workers.js?v=3495dbb297';
-import { Reports } from './views/reports.js?v=3495dbb297';
-import { Issues } from './views/issues.js?v=3495dbb297';
-import { Invoices } from './views/invoices.js?v=3495dbb297';
-import { Company } from './views/company.js?v=3495dbb297';
-import { Templates } from './views/templates.js?v=3495dbb297';
+import { render, useState, useEffect, useCallback, useMemo } from '../vendor/preact-htm.module.js?v=ca3ae9f75f';
+import { html, Field, Input, Toggle, Select } from './ui.js?v=ca3ae9f75f';
+import { Cloud, loadProjectConfig, saveProjectConfig, takeAuthRedirect, requestPasswordReset, setNewPassword } from './api.js?v=ca3ae9f75f';
+import { makeT, LANGS, savedLang, saveLang } from './i18n.js?v=ca3ae9f75f';
+import { Overview } from './views/overview.js?v=ca3ae9f75f';
+import { WeekPlan } from './views/weekplan.js?v=ca3ae9f75f';
+import { Buildings } from './views/buildings.js?v=ca3ae9f75f';
+import { Workers } from './views/workers.js?v=ca3ae9f75f';
+import { Reports } from './views/reports.js?v=ca3ae9f75f';
+import { Issues } from './views/issues.js?v=ca3ae9f75f';
+import { Invoices } from './views/invoices.js?v=ca3ae9f75f';
+import { Company } from './views/company.js?v=ca3ae9f75f';
+import { Templates } from './views/templates.js?v=ca3ae9f75f';
 
-const VIEWS = ['overview', 'buildings', 'workers', 'reports', 'invoices', 'issues', 'templates', 'company'];
+// The menu follows the app's tabs. Entries with several pages show them as tabs; every page keeps its own #address.
+const MENU = [
+  { id: 'overview', views: ['overview'] },
+  { id: 'weekplan', views: ['weekplan'] },
+  { id: 'reports', views: ['reports', 'issues'] },
+  { id: 'buildings', views: ['buildings'] },
+  { id: 'workers', views: ['workers'] },
+  { id: 'invoices', views: ['invoices'] },
+  { id: 'settings', views: ['company', 'templates'] },
+];
+const VIEWS = MENU.flatMap((m) => m.views);
 const REFRESH_MS = 60000;
 const IDLE_MS = 30 * 60000; // sign out after 30 min without use, unless "stay signed in" was chosen
 const ACTIVE_KEY = 'scleaning.web.active';
@@ -20,14 +31,13 @@ const lastActive = () => { try { return Number(sessionStorage.getItem(ACTIVE_KEY
 const pageUrl = () => location.origin + location.pathname;
 // Simple line icons for the menu (24px grid, drawn with the text colour).
 const ICONS = {
-  overview: 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
+  overview: 'M4 11 12 4l8 7 M6 9.5V20h12V9.5 M10 20v-5h4v5',
   buildings: 'M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16 M15 9h4a1 1 0 0 1 1 1v11 M3 21h18 M8 8h3 M8 12h3 M8 16h3',
   workers: 'M16 20v-1.5A3.5 3.5 0 0 0 12.5 15h-5A3.5 3.5 0 0 0 4 18.5V20 M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35 M15.5 4.2a3.5 3.5 0 0 1 0 6.6',
   reports: 'M9 3.5h6a1 1 0 0 1 1 1V6H8V4.5a1 1 0 0 1 1-1z M16 5h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2 M9 14l2 2 4-4',
   invoices: 'M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6 M9 16h3',
-  issues: 'M12 4 2.5 20h19z M12 10v4 M12 17h.01',
-  templates: 'M10 6h10 M10 12h10 M10 18h10 M4 6l1 1 2-2 M4 12l1 1 2-2 M4 18l1 1 2-2',
-  company: 'M4 8h16v11H4z M9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M4 13h16',
+  weekplan: 'M5 5.5h14a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z M4 10h16 M8 3.5v4 M16 3.5v4 M8 14h3 M13 14h3',
+  settings: 'M4 7h9 M17 7h3 M15 5v4 M4 12h3 M11 12h9 M9 10v4 M4 17h9 M17 17h3 M15 15v4',
 };
 const NavIcon = ({ name }) => html`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${ICONS[name]} /></svg>`;
 
@@ -174,7 +184,7 @@ function App() {
     try {
       const now = new Date();
       const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const [company, buildings, workers, issues, retired, monthReports, pending, today] = await Promise.all([
+      const [company, buildings, workers, issues, retired, monthReports, pending, recent] = await Promise.all([
         cloud.loadCompany(),
         cloud.loadBuildings(),
         cloud.loadWorkers(),
@@ -182,9 +192,9 @@ function App() {
         cloud.loadRetired(),
         cloud.loadReports(monthRange(month)),
         cloud.loadReports({ pendingOnly: true }),
-        cloud.loadReports({ fromMs: todayStart - 86400000, toMs: todayStart + 2 * 86400000 }),
+        cloud.loadReports({ fromMs: todayStart - 7 * 86400000, toMs: todayStart + 2 * 86400000 }), // today, last 7 days, this week
       ]);
-      setData({ company: company || {}, buildings, workers, issues, retired, monthReports, pending, today, loadedAt: Date.now() });
+      setData({ company: company || {}, buildings, workers, issues, retired, monthReports, pending, recent, loadedAt: Date.now() });
       setLoadError('');
     } catch (err) {
       if (err.status === 401) {
@@ -277,13 +287,14 @@ function App() {
   };
   const ctx = { cloud, data, reload, t, lang, notify, handleCas, run, month, setMonth, setView,
     actor: data?.company?.ownerName?.trim() || t('common.manager') };
-  const View = { overview: Overview, buildings: Buildings, workers: Workers, reports: Reports, invoices: Invoices, issues: Issues, company: Company, templates: Templates }[view];
+  const menu = MENU.find((m) => m.views.includes(view));
+  const View = { overview: Overview, weekplan: WeekPlan, buildings: Buildings, workers: Workers, reports: Reports, invoices: Invoices, issues: Issues, company: Company, templates: Templates }[view];
 
   return html`<div class="app">
     <nav class="side">
       <div class="brand">S<span>Cleaning</span> Web</div>
-      ${VIEWS.map((v) => html`<a href=${`#${v}`} class=${view === v ? 'on' : ''} onClick=${(e) => { e.preventDefault(); setView(v); }}>
-        <${NavIcon} name=${v} /><span class="lbl-nav">${t(`nav.${v}`)}</span>${counts && counts[v] ? html`<span class=${v === 'issues' || v === 'reports' ? 'badge' : 'count'}>${counts[v]}</span>` : null}
+      ${MENU.map(({ id, views }) => html`<a href=${`#${views[0]}`} class=${menu.id === id ? 'on' : ''} onClick=${(e) => { e.preventDefault(); setView(views[0]); }}>
+        <${NavIcon} name=${id} /><span class="lbl-nav">${t(`nav.${id}`)}</span>${counts && counts[id] ? html`<span class=${id === 'reports' ? 'badge' : 'count'}>${counts[id]}</span>` : null}
       </a>`)}
       <div class="side-foot">
         <div class="co">${data?.company?.companyName || cloud.companyName || ''}</div>
@@ -298,6 +309,8 @@ function App() {
     </nav>
     <main class="main">
       ${loadError && html`<div class="error">${t('err.load', loadError)}</div>`}
+      ${menu.views.length > 1 && html`<nav class="tabs">${menu.views.map((v) => html`<a href=${`#${v}`} class=${view === v ? 'on' : ''} aria-current=${view === v ? 'page' : undefined}
+        onClick=${(e) => { e.preventDefault(); setView(v); }}>${t(`nav.${v}`)}${counts && counts[v] ? html` <span class="badge">${counts[v]}</span>` : null}</a>`)}</nav>`}
       ${data ? html`<${View} ctx=${ctx} />` : html`<div class="loading">${t('common.loading')}</div>`}
     </main>
     ${toast && html`<div class=${`toast ${toast.kind}`} role="status">${toast.text}</div>`}

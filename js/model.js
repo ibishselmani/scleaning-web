@@ -312,18 +312,6 @@ export function suggestWorkerCode(workers) {
   return `M${Math.max(100, ...nums) + 1}`;
 }
 
-// ---------- Overview ----------
-export function todayStatus(buildings, reports, date) {
-  const dayStart = new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()).getTime();
-  const dayEnd = dayStart + 86400000;
-  return buildings
-    .filter((b) => isScheduledOn(b, date))
-    .map((b) => {
-      const done = reports.filter((r) => r.buildingId === b.id && r.checkOutEpochMs >= dayStart && r.checkOutEpochMs < dayEnd).length;
-      return { building: b, done, required: visitsPerDay(b), workers: effectiveWorkerCodes(b, date) };
-    });
-}
-
 export function csvEscape(v) {
   let s = String(v ?? '');
   if (/^[=+\-@\t]/.test(s)) s = `'${s}`;

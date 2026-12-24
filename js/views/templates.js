@@ -1,8 +1,8 @@
-import { useState } from '../../vendor/preact-htm.module.js?v=3495dbb297';
-import { html, Field, Input, Toggle, Modal } from '../ui.js?v=3495dbb297';
-import { newTemplate, instantiateTasks } from '../model.js?v=3495dbb297';
-import { TaskEditor } from './tasks.js?v=3495dbb297';
-import { saveCompanyProfile } from './company.js?v=3495dbb297';
+import { useState } from '../../vendor/preact-htm.module.js?v=ca3ae9f75f';
+import { html, Field, Input, Toggle, Modal } from '../ui.js?v=ca3ae9f75f';
+import { newTemplate, instantiateTasks } from '../model.js?v=ca3ae9f75f';
+import { TaskEditor } from './tasks.js?v=ca3ae9f75f';
+import { saveCompanyProfile } from './company.js?v=ca3ae9f75f';
 
 const DAYS = [1, 2, 3, 4, 5, 6, 7];
 

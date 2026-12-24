@@ -3,9 +3,11 @@ export const LANGS = [['de', 'Deutsch'], ['en', 'English'], ['sq', 'Shqip']];
 const IDX = { de: 0, en: 1, sq: 2 };
 
 export const TEXTS = {
-  'nav.overview': ['Übersicht', 'Overview', 'Përmbledhje'],
+  'nav.overview': ['Start', 'Home', 'Kreu'],
+  'nav.weekplan': ['Wochenplan', 'Week plan', 'Plani javor'],
+  'nav.settings': ['Einstellungen', 'Settings', 'Cilësimet'],
   'nav.buildings': ['Objekte', 'Buildings', 'Objektet'],
-  'nav.workers': ['Mitarbeiter', 'Workers', 'Punëtorët'],
+  'nav.workers': ['Team', 'Team', 'Ekipi'],
   'nav.reports': ['Berichte', 'Reports', 'Raportet'],
   'nav.invoices': ['Rechnungen', 'Invoices', 'Faturat'],
 
@@ -144,10 +146,39 @@ export const TEXTS = {
   'ov.todayDone': ['Heute erledigt', 'Done today', 'Kryer sot'],
   'ov.toReview': ['Berichte zu prüfen', 'Reports to review', 'Raporte për kontroll'],
   'ov.openIssues': ['Offene Mängel', 'Open issues', 'Defekte të hapura'],
-  'ov.visitsMonth': ['Einsätze im Monat', 'Visits this month', 'Vizita këtë muaj'],
+  'ov.morning': ['Guten Morgen', 'Good morning', 'Mirëmëngjes'],
+  'ov.afternoon': ['Guten Tag', 'Good afternoon', 'Mirëdita'],
+  'ov.evening': ['Guten Abend', 'Good evening', 'Mirëmbrëma'],
+  'ov.teamHours': ['Team-Stunden diese Woche', 'Team hours this week', 'Orët e ekipit këtë javë'],
+  'ov.stillDue': ['Heute noch fällig', 'Still due today', 'Ende për sot'],
+  'ov.allDone': ['Alle heutigen Einsätze erledigt', 'All of today\'s visits are done', 'Të gjitha punët e sotme janë kryer'],
+  'ov.time': ['Uhrzeit', 'Time', 'Ora'],
+  'ov.late': ['verspätet', 'late', 'me vonesë'],
+  'ov.last7': ['Einsätze · 7 Tage', 'Visits · 7 days', 'Punë · 7 ditë'],
+  'ov.perDay': ['Ø {0} pro Tag', 'Avg {0} per day', 'Mesatarisht {0} në ditë'],
   'ov.today': ['Heute geplant', 'Planned today', 'Planifikuar sot'],
   'ov.nothingToday': ['Heute sind keine Objekte geplant.', 'No buildings planned today.', 'Sot nuk ka objekte të planifikuara.'],
   'ov.visits': ['Einsätze', 'Visits', 'Vizita'],
+  'wp.week': ['KW', 'Week', 'Java'],
+  'wp.hint': ['Einsatz anklicken, um die Mitarbeiter zu ändern.', 'Click a job to change the workers.', 'Klikoni një punë për të ndryshuar punëtorët.'],
+  'wp.open': ['Nicht eingeteilt', 'Not assigned', 'Pa punëtor'],
+  'wp.overlap': ['Zeiten überschneiden sich', 'Times overlap', 'Oraret përplasen'],
+  'wp.replacement': ['Vertretung', 'Stand-in', 'Zëvendësim'],
+  'wp.previous': ['Vorige Woche', 'Previous week', 'Java e kaluar'],
+  'wp.next': ['Nächste Woche', 'Next week', 'Java tjetër'],
+  'wp.today': ['Diese Woche', 'This week', 'Kjo javë'],
+  'wp.print': ['Woche drucken', 'Print week', 'Printo javën'],
+  'wp.onlyDay': ['Nur {0}', 'Only {0}', 'Vetëm {0}'],
+  'wp.allDays': ['Alle Tage', 'Every day', 'Të gjitha ditët'],
+  'wp.allDaysHint': ['Die Einteilung einzelner Tage wird damit ersetzt.', 'This replaces the plan of single days.', 'Kjo zëvendëson planin e ditëve të veçanta.'],
+  'wp.nobodyHint': ['Ohne Auswahl sehen alle Mitarbeiter diesen Einsatz.', 'Without a choice, all workers see this job.', 'Pa zgjedhje, të gjithë punëtorët e shohin këtë punë.'],
+  'wp.replacementHint': ['Zurzeit gilt eine Vertretung. Die Änderung gilt, sobald sie endet.', 'A stand-in is active right now. The change applies once it ends.', 'Tani vlen një zëvendësim. Ndryshimi vlen kur ai mbaron.'],
+
+  'th.title': ['Stundenzettel', 'Staff hours (timesheet)', 'Fleta e orëve'],
+  'th.team': ['Gesamtes Team', 'Whole team', 'E gjithë ekipi'],
+  'th.time': ['Einsatzzeit', 'Visit time', 'Orë gjithsej'],
+  'th.note': ['Nur intern, nicht für Kunden. Zeigt die Einsatzzeiten aus der App, ohne Fahrzeiten und Pausen.', 'Internal only, not for clients. Shows the visit times from the app, without travel and breaks.', 'Vetëm për përdorim të brendshëm, jo për klientët. Tregon kohët e vizitave nga aplikacioni, pa rrugën dhe pushimet.'],
+
   'ov.reviewNow': ['{0} Berichte jetzt prüfen', 'Review {0} reports now', 'Kontrollo tani {0} raporte'],
 
   'b.search': ['Suchen: Name, Adresse, Kunde, QR…', 'Search: name, address, client, QR…', 'Kërko: emri, adresa, klienti, QR…'],
@@ -166,6 +197,7 @@ export const TEXTS = {
   'b.days': ['Reinigungstage', 'Cleaning days', 'Ditët e pastrimit'],
   'b.workers': ['Mitarbeiter', 'Workers', 'Punëtorët'],
   'b.allWorkers': ['alle', 'all', 'të gjithë'],
+  'b.dayPlan': ['Im Wochenplan sind einzelne Tage anders eingeteilt: {0}', 'The week plan has other workers on single days: {0}', 'Plani javor ka punëtorë të tjerë në ditë të veçanta: {0}'],
   'b.workersHint': ['Ohne Auswahl sehen alle Mitarbeiter das Objekt.', 'With none selected, all workers see the building.', 'Pa zgjedhje, të gjithë punëtorët e shohin objektin.'],
   'b.template': ['Vorlage', 'Template', 'Shablloni'],
   'b.templateHint': ['Füllt Aufgaben, Tage und Foto-Regeln vor.', 'Pre-fills tasks, days and photo rules.', 'Plotëson detyrat, ditët dhe rregullat e fotove.'],
@@ -203,6 +235,10 @@ export const TEXTS = {
   'b.replacementUntil': ['Vertretung bis einschließlich', 'Stand-in until (including)', 'Zëvendësimi deri më (përfshirë)'],
   'b.tasks': ['Aufgaben', 'Tasks', 'Detyrat'],
 
+  // Browsers know no Albanian weekday names, so they are written out here.
+  'dayLong.1': ['Montag', 'Monday', 'e hënë'], 'dayLong.2': ['Dienstag', 'Tuesday', 'e martë'], 'dayLong.3': ['Mittwoch', 'Wednesday', 'e mërkurë'],
+  'dayLong.4': ['Donnerstag', 'Thursday', 'e enjte'], 'dayLong.5': ['Freitag', 'Friday', 'e premte'], 'dayLong.6': ['Samstag', 'Saturday', 'e shtunë'],
+  'dayLong.7': ['Sonntag', 'Sunday', 'e diel'],
   'day.1': ['Mo', 'Mon', 'Hë'], 'day.2': ['Di', 'Tue', 'Ma'], 'day.3': ['Mi', 'Wed', 'Më'], 'day.4': ['Do', 'Thu', 'En'],
   'day.5': ['Fr', 'Fri', 'Pr'], 'day.6': ['Sa', 'Sat', 'Sh'], 'day.7': ['So', 'Sun', 'Di'],
 

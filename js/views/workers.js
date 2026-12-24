@@ -1,6 +1,7 @@
-import { useState } from '../../vendor/preact-htm.module.js?v=3495dbb297';
-import { html, Field, Input, Select, Toggle, Modal, QrCode, Pill } from '../ui.js?v=3495dbb297';
-import { newWorker, suggestWorkerCode, hashWorkerPin, newInviteToken, encodeSetupInvite, WORKER_LANGS } from '../model.js?v=3495dbb297';
+import { useState } from '../../vendor/preact-htm.module.js?v=ca3ae9f75f';
+import { html, Field, Input, Select, Toggle, Modal, QrCode, Pill, usePrint } from '../ui.js?v=ca3ae9f75f';
+import { newWorker, suggestWorkerCode, hashWorkerPin, newInviteToken, encodeSetupInvite, WORKER_LANGS } from '../model.js?v=ca3ae9f75f';
+import { StaffHours } from './timesheet.js?v=ca3ae9f75f';
 
 const LANG_NAMES = { de: 'Deutsch', en: 'English', pl: 'Polski', ro: 'Română', sq: 'Shqip', tr: 'Türkçe', uk: 'Українська', es: 'Español', ru: 'Русский', ar: 'العربية' };
 
@@ -9,6 +10,8 @@ export function Workers({ ctx }) {
   const [editing, setEditing] = useState(null);
   const [invite, setInvite] = useState(null);
   const [showInactive, setShowInactive] = useState(false);
+  const [hours, setHours] = useState(false);
+  const [printView, print] = usePrint();
   const list = data.workers.filter((w) => showInactive || w.active);
 
   const makeInvite = async (w, type, replaceExisting = false) => {
@@ -40,6 +43,7 @@ export function Workers({ ctx }) {
   return html`<div>
     <div class="top"><h1>${t('nav.workers')}</h1>
       <${Toggle} checked=${showInactive} onChange=${setShowInactive} label=${t('w.showInactive')} />
+      <button class="btn ghost" onClick=${() => setHours(true)}>${t('th.title')}</button>
       <button class="btn ghost" onClick=${() => makeInvite(null, 'shared_station')}>${t('w.stationQr')}</button>
       <button class="btn" onClick=${() => setEditing({})}>+ ${t('w.new')}</button></div>
     <section class="card">
@@ -62,6 +66,8 @@ export function Workers({ ctx }) {
     </section>
     <p class="hint">${t('w.hint')}</p>
     ${editing && html`<${WorkerForm} ctx=${ctx} worker=${editing.id ? editing : null} onClose=${() => setEditing(null)} />`}
+    ${hours && html`<${StaffHours} ctx=${ctx} print=${print} onClose=${() => setHours(false)} />`}
+    ${printView}
     ${invite && html`<${Modal} title=${invite.type === 'shared_station' ? t('w.stationQr') : t('w.inviteFor', invite.worker.name)} onClose=${() => setInvite(null)}>
       <div class="qr-box"><${QrCode} text=${invite.text} size=${300} /></div>
       <p>${invite.type === 'shared_station' ? t('w.stationSteps') : t('w.inviteSteps')}</p>

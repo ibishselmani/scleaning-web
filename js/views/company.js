@@ -1,7 +1,7 @@
-import { useState, useEffect } from '../../vendor/preact-htm.module.js?v=3495dbb297';
-import { html, Field, Input, TextArea, Select, Toggle, imageFileToBase64, logoSrc } from '../ui.js?v=3495dbb297';
-import { publicCompany, hashManagerPassword, MIN_MANAGER_PASSWORD_LENGTH } from '../model.js?v=3495dbb297';
-import { BackupCard } from './backup.js?v=3495dbb297';
+import { useState, useEffect } from '../../vendor/preact-htm.module.js?v=ca3ae9f75f';
+import { html, Field, Input, TextArea, Select, Toggle, imageFileToBase64, logoSrc } from '../ui.js?v=ca3ae9f75f';
+import { publicCompany, hashManagerPassword, MIN_MANAGER_PASSWORD_LENGTH } from '../model.js?v=ca3ae9f75f';
+import { BackupCard } from './backup.js?v=ca3ae9f75f';
 
 /** Saves the whole company profile (templates included) against the revision it was loaded with. */
 export async function saveCompanyProfile(ctx, profile, okText, ownerPinHash = '', expected = ctx.data.company.updatedAtMs || 0) {

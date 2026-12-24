@@ -1,7 +1,7 @@
 // Talks to the company's own Supabase project with the same REST/RPC calls the app uses.
 // No server of our own: the browser calls Supabase directly; row-level security on the server decides access.
-import { normalizeUrl } from './model.js?v=3495dbb297';
-import { pickCloudBook } from './billing.js?v=3495dbb297';
+import { normalizeUrl } from './model.js?v=ca3ae9f75f';
+import { pickCloudBook } from './billing.js?v=ca3ae9f75f';
 
 export const BUCKET = 'scleaning-proofs';
 const CFG_KEY = 'scleaning.web.project';

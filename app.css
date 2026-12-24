@@ -91,6 +91,26 @@ select.in { width: auto; min-width: 140px; } .field select.in { width: 100%; }
 .toggle input { position: absolute; opacity: 0; } .toggle .sw { width: 34px; height: 20px; border-radius: 10px; background: var(--field); position: relative; flex: none; transition: .15s; }
 .toggle .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 8px; background: #fff; transition: .15s; }
 .toggle input:checked + .sw { background: var(--btn); } .toggle input:checked + .sw::after { left: 16px; } .toggle input:focus-visible + .sw { outline: 2px solid var(--focus); }
+.tabs { display: flex; gap: 4px; margin: -4px 0 16px; border-bottom: 1px solid var(--line); }
+.tabs a { padding: 8px 14px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: var(--text); } .tabs a.on { color: var(--blue); font-weight: 600; border-bottom-color: var(--blue); }
+.tabs .badge { background: var(--warn-bg); color: var(--warn-fg); border-radius: 10px; padding: 0 7px; font-size: 12px; }
+.grid2.wide-left { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+.kpis.two { grid-template-columns: 1fr 1fr; } .kpi.flat { background: var(--bg); box-shadow: none; }
+.bars { display: flex; align-items: flex-end; gap: 8px; height: 122px; } .bar { flex: 1; display: grid; justify-items: center; gap: 3px; }
+.bar i { width: 100%; min-height: 3px; background: var(--btn); border-radius: 4px 4px 0 0; }
+
+.top .week { min-width: 210px; text-align: center; font-variant-numeric: tabular-nums; }
+.plan-wrap { overflow-x: auto; padding: 0; }
+.plan { min-width: 940px; table-layout: fixed; display: table; }
+.plan th, .plan td { border: 1px solid var(--line); padding: 6px; } .plan thead th { padding: 9px 6px; }
+.plan tr > th:first-child { width: 140px; color: var(--text); font-size: 13px; vertical-align: top; position: sticky; left: 0; background: var(--card); z-index: 1; }
+.plan .today { background: var(--blue-soft); } .plan thead th.today { color: var(--blue); }
+.job { display: block; width: 100%; text-align: left; font: inherit; font-size: 13px; line-height: 1.35; cursor: pointer; border: 1px solid var(--field); border-left: 4px solid var(--btn); border-radius: 6px;
+  background: var(--card); color: var(--text); padding: 5px 7px; overflow-wrap: anywhere; } .job + .job { margin-top: 5px; } .job:hover { border-color: var(--btn); }
+.job b { font-weight: 600; } .job span { display: block; font-size: 12px; font-variant-numeric: tabular-nums; } .job .tag { font-weight: 600; }
+.job.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--red); } .job.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--amber); }
+.job.info { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-fg); }
 .days { display: flex; gap: 4px; flex-wrap: wrap; }
 .day { width: 40px; padding: 7px 0; border-radius: 6px; border: 1px solid var(--field); background: var(--card); color: var(--text); cursor: pointer; font: inherit; font-size: 13px; }
 .day.on { background: var(--btn); color: #fff; border-color: var(--btn); }
@@ -141,11 +161,14 @@ ul.checks { list-style: none; padding: 0; margin: 0; } ul.checks li { padding: 4
 .doc { color: #000; font-size: 12px; } .doc h1 { font-size: 20px; } .doc h2 { font-size: 14px; margin: 14px 0 6px; color: #0f766e; }
 .doc-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #0f766e; padding-bottom: 10px; margin-bottom: 12px; }
 .doc-logo { max-height: 60px; max-width: 160px; }
-.doc-table { width: 100%; border-collapse: collapse; } .doc-table th, .doc-table td { border: 1px solid #cbd5e1; padding: 5px 7px; font-size: 11px; color: #000; }
+.doc .doc-table { display: table; } .doc-table { width: 100%; border-collapse: collapse; } .doc-table th, .doc-table td { border: 1px solid #cbd5e1; padding: 5px 7px; font-size: 11px; color: #000; }
 .doc-table th { background: #f1f5f9; }
 .doc-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .doc-photos img { width: 100%; height: 150px; object-fit: cover; }
 .doc-photos figure { margin: 0; break-inside: avoid; } .doc-photos figcaption { font-size: 10px; }
 .doc-block { break-inside: avoid; margin-bottom: 14px; } .doc-foot { margin-top: 20px; color: #475569; font-size: 10px; }
+.doc.landscape { page: landscape; } @page landscape { size: A4 landscape; margin: 10mm; } .doc.landscape .doc-table { table-layout: fixed; } .doc.landscape tr { break-inside: avoid; }
+.doc-job { margin-bottom: 5px; } .doc-job b { font-weight: 600; }
+.doc-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px; break-inside: avoid; } .doc-sign span { border-top: 1px solid #475569; padding-top: 4px; font-size: 10px; }
 .poster { width: 180mm; margin: 0 auto; color: #000; }
 .poster-head { background: #0f766e; color: #fff; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; border-radius: 0 0 8px 8px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .poster-co { font-size: 24px; font-weight: 700; } .poster-sub { color: #ccfbf1; font-size: 12px; margin-top: 6px; }
@@ -154,7 +177,7 @@ ul.checks { list-style: none; padding: 0; margin: 0; } ul.checks li { padding: 4
 .poster-qr { border: 2.5px solid #0f766e; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 120mm; margin: 0 auto; }
 .poster-qr code { color: #0f766e; font-weight: 700; font-size: 16px; } .poster-foot { margin-top: 16px; font-size: 11px; color: #475569; text-align: center; }
 
-@media (max-width: 1100px) { .split, .grid2 { grid-template-columns: 1fr; } .editor { position: static; max-height: none; } .split .list { max-height: none; } }
+@media (max-width: 1100px) { .split, .grid2, .grid2.wide-left { grid-template-columns: minmax(0, 1fr); } .editor { position: static; max-height: none; } .split .list { max-height: none; } }
 @media (max-width: 760px) {
   .app { grid-template-columns: 1fr; }
   .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; gap: 4px; padding: 10px 16px; }
